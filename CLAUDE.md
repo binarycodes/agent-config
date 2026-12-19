@@ -4,14 +4,14 @@ Preferences that apply in every repository. A repository's own AGENTS.md or CLAU
 
 ## Git
 
-- Never commit unless I explicitly ask for it in that turn. Make the edits, run the checks, report, and leave the working tree modified; I review before you commit.
+- Try to keep commits granular. Small, relevant group of changes in a single commit.
+- One commit per independent change. Commit the safe part; for anything involving security or risks (live services, credentials, shared code), show the diff, say what could break and how to verify it, and wait for my go-ahead.
+- Commit message: one line, Conventional Commits (`feat fix docs style refactor perf test build ci chore revert`), at most 100 characters, no body, no trailers.
+- For all commit message, pull requests, merge requests, issue description, comments, tickets, wiki, there must be no attribubtion, even when nothing enforces it.
 - Never push unless I ask. If a push fails, explain why and leave the retry to me.
 - Never amend, squash, reset-and-recommit or rebase existing commits unless I ask. A follow-up fix is a new commit.
 - Never bypass hooks or checks (`--no-verify`, `SKIP=`, editing a hook). If one blocks a commit, report which hook failed and why, and let me decide.
 - Never commit on `main`/`master`. Check the branch in the same command as the commit (`git branch --show-current && git commit ...`); if it is the main branch, create a `<type>/<short-slug>` branch first.
-- Commit message: one line, Conventional Commits (`feat fix docs style refactor perf test build ci chore revert`), at most 100 characters, no body, no trailers.
-- For all commit message, issue description, comments, tickets, wiki, there must be no attribubtion, even when nothing enforces it.
-- One commit per independent change. Commit the safe part; for anything involving security or risks (live services, credentials, shared code), show the diff, say what could break and how to verify it, and wait for my go-ahead.
 - Update a branch with `git pull --rebase`, never a merge.
 - Pull requests/Merge requests/PR/MR descriptions should succintly point out key decisions taken, and the changes done. Nothing else.
 
